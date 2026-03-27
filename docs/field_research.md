@@ -35,7 +35,7 @@ Observed three primary school students sharing a laptop. Within 15 minutes, they
 ---
 
 ### 🔹 Researcher 2: Grace Uwimpuhwe  
-**Location:** Residential Home – Remera, Kigali  
+**Location:** Residential Home – Nyarugenge, Kigali  
 **Time:** 16:00 – 16:30  
 
 **Observation:**  
