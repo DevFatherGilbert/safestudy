@@ -1,6 +1,6 @@
 # StudySafe – Educational Marketplace App
 
-![StudySafe Logo](assets/logo.png) <!-- Optional, add if you have a logo -->
+![StudySafe Logo](assets/logo.png) 
 
 ## Table of Contents
 - [Project Overview](#project-overview)
