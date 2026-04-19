@@ -7,6 +7,7 @@
 ### Members:
 - Gilbert Nshimyimana –  Developer (Backend & Integration)  
 - Grace Uwimpuhwe – UI/UX Designer (Flutter & Localization)  
+- 
 
 ---
 
