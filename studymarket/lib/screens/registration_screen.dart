@@ -115,18 +115,17 @@ class _RegistrationScreenState extends State<RegistrationScreen>
                     ],
                   ),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Tab bar
                       _TabBar(controller: _tabController),
-                      // Tab views
+
                       SizedBox(
-                        // height: _tabController.index == 0 ? 660 : 380,
-                        height: 650,
+                        height: MediaQuery.of(context).size.height * 0.75,
                         child: TabBarView(
                           controller: _tabController,
                           children: [
-                            _buildSignUpTab(),
-                            _buildSignInTab(),
+                            SingleChildScrollView(child: _buildSignUpTab()),
+                            SingleChildScrollView(child: _buildSignInTab()),
                           ],
                         ),
                       ),

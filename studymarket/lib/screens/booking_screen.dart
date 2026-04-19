@@ -23,9 +23,44 @@ class _BookingScreenState extends State<BookingScreen> {
   final _dateCtrl = TextEditingController();
 
   @override
+  void dispose() {
+    _parentCtrl.dispose();
+    _gradeCtrl.dispose();
+    _subjectCtrl.dispose();
+    _phoneCtrl.dispose();
+    _dateCtrl.dispose();
+    super.dispose();
+  }
+
+  void _submitForm() {
+    if (!_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please fix errors before submitting"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Booking submitted successfully!"),
+        backgroundColor: Colors.green,
+        duration: Duration(seconds: 2),
+      ),
+    );
+
+    Future.delayed(const Duration(seconds: 2), () {
+      Navigator.popUntil(context, (route) => route.isFirst);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bg,
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -39,7 +74,7 @@ class _BookingScreenState extends State<BookingScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // HEADER CARD
+            // HEADER
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -65,11 +100,57 @@ class _BookingScreenState extends State<BookingScreen> {
               key: _formKey,
               child: Column(
                 children: [
-                  _field("Parent Name", _parentCtrl, "e.g. Sarah Jenkins"),
-                  _field("Student Grade", _gradeCtrl, "Select Grade"),
-                  _field("Subject Needed", _subjectCtrl, "Choose Subject"),
-                  _field("Phone Number", _phoneCtrl, "+1 (555) 000-0000"),
-                  _field("Preferred Date/Time", _dateCtrl, "mm/dd/yyyy --:--"),
+                  _field(
+                    "Parent Name",
+                    _parentCtrl,
+                    "e.g. Sarah Jenkins",
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty
+                            ? "Parent name is required"
+                            : null,
+                  ),
+                  _field(
+                    "Student Grade",
+                    _gradeCtrl,
+                    "Select Grade",
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty
+                            ? "Grade is required"
+                            : null,
+                  ),
+                  _field(
+                    "Subject Needed",
+                    _subjectCtrl,
+                    "Choose Subject",
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty
+                            ? "Subject is required"
+                            : null,
+                  ),
+                  _field(
+                    "Phone Number",
+                    _phoneCtrl,
+                    "+250 7XX XXX XXX",
+                    keyboardType: TextInputType.phone,
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) {
+                        return "Phone number is required";
+                      }
+                      if (v.length < 10) {
+                        return "Enter a valid phone number";
+                      }
+                      return null;
+                    },
+                  ),
+                  _field(
+                    "Preferred Date/Time",
+                    _dateCtrl,
+                    "mm/dd/yyyy --:--",
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty
+                            ? "Date & time required"
+                            : null,
+                  ),
 
                   const SizedBox(height: 20),
 
@@ -119,13 +200,13 @@ class _BookingScreenState extends State<BookingScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: _submitForm,
                       child: const Text(
                         "Submit Booking →",
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -135,11 +216,20 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  Widget _field(String label, TextEditingController ctrl, String hint) {
+  // FIELD WIDGET WITH VALIDATION
+  Widget _field(
+    String label,
+    TextEditingController ctrl,
+    String hint, {
+    String? Function(String?)? validator,
+    TextInputType? keyboardType,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: TextField(
+      child: TextFormField(
         controller: ctrl,
+        keyboardType: keyboardType,
+        validator: validator,
         decoration: InputDecoration(
           labelText: label,
           hintText: hint,
