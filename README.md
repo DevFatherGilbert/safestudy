@@ -107,8 +107,8 @@ All network calls are performed through the Supabase client (`supabase_flutter`)
 ### Clone Repository
 
 ```bash
-git clone https://github.com/Pelino-Courses/progressive-capstone-project-bug-busters.git
-cd progressive-capstone-project-bug-busters
+git clone https://github.com/DevFatherGilbert/safestudy.git
+cd studysafe
 ```
 
 ### Supabase Setup
@@ -324,21 +324,3 @@ When filing an issue, include:
 - Screenshots or logs if relevant.
 - Information about the platform (Android/iOS/Web) and Flutter version.
 
----
-
-## License
-
-This project is licensed under the **MIT License** – see the `LICENSE` file for details.
-
----
-
-## Acknowledgements
-
-- **Supabase** – for the open‑source backend.
-- **Syncfusion** – for the PDF viewer component.
-- **Flutter Community** – for countless packages and tutorials.
-- **Rwanda Ministry of Education** – for providing curriculum specifications used in this project.
-
----
-
-*End of README – 336 lines of documentation.*
