@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,12 +11,11 @@ void main() async {
   // Ensure Flutter engine bindings are initialized properly before native plugins call
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize your global Supabase instance
-  // TODO: Replace placeholders with your actual project keys from your Supabase Dashboard Settings
+  await dotenv.load(fileName: ".env");
   await Supabase.initialize(
-    url: 'https://jlsrwjtcjqkamodsaxcf.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impsc3J3anRjanFrYW1vZHNheGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMzQ2MzUsImV4cCI6MjA5NDYxMDYzNX0.LVrHxgcRR0F1H7519mVM9bBdIRh7yoyAjizd3g-Ijf4',
-    debug: true,
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
+    debug: kDebugMode,
   );
 
   runApp(const StudySafeApp());
