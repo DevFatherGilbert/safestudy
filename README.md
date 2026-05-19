@@ -143,7 +143,3 @@ StudySafe allows students to study efficiently, teachers to share curriculum-ali
 **Supporting References:**
 - McCoy, B. R. (2016). Research on digital distraction in learning environments  
 - World Bank (2021). Rwanda Digital Acceleration Project  
-
-
-
----
